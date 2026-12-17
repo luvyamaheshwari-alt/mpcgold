@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MPC GOLD</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#14213d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<style>
+:root{--navy:#14213d;--navy2:#22407a;--gold:#c9a227;--bg:#f3f4f8;--tx:#1b2236;--mut:#6b7285;--line:#e3e6ee;--sb:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:15px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:calc(76px + var(--sb))}
+button,input,select{font:inherit}
+.hide{display:none!important}
+.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:calc(env(safe-area-inset-top) + 16px) 18px 18px;border-radius:0 0 24px 24px}
+.top h1{margin:0;font:700 21px Georgia,serif;letter-spacing:.6px}.top h1 b{color:var(--gold)}
+.top p{margin:2px 0 0;font-size:13px;opacity:.75}
+.bar{display:flex;gap:8px;margin-top:14px}
+.bar input,.bar select{border:0;border-radius:12px;padding:12px 14px;background:#fff;color:var(--tx);min-width:0}
+.bar input{flex:1}
+main{max-width:680px;margin:auto;padding:16px 14px}
+.cnt{font-size:13px;color:var(--mut);margin:0 4px 10px}
+.card,.ev{background:#fff;border-radius:16px;padding:12px;margin-bottom:10px;display:flex;align-items:center;gap:13px;box-shadow:0 1px 3px rgba(20,33,61,.08);cursor:pointer}
+.card:active,.ev:active{transform:scale(.99)}
+.av{position:relative;overflow:hidden;flex:none;width:56px;height:56px;border-radius:50%;background:#e6eaf4;display:grid;place-items:center;font:700 18px Georgia,serif;color:var(--navy)}
+.av i{position:absolute;inset:0;background:center/cover}
+.ci{flex:1;min-width:0;display:flex;flex-direction:column}
+.n1{font:700 16px Georgia,serif;color:var(--navy)}
+.n2{font:600 15px Georgia,serif;color:#3b4766}
+.ci small{color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{flex:none;color:#b0b6c6}
+h2.sh{font:700 15px Georgia,serif;margin:18px 4px 10px;color:var(--navy)}
+.db{flex:none;width:54px;height:58px;border-radius:14px;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;text-transform:uppercase}
+.db b{font:700 21px Georgia,serif;line-height:1}
+.tod .db{background:var(--gold)}.tod{border:2px solid var(--gold)}
+.wh{flex:none;font-size:12px;color:var(--mut);font-weight:600}.tod .wh{color:#9a7a0c}
+.empty{color:var(--mut);padding:8px 4px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:var(--sb);z-index:10}
+.nav button{flex:1;border:0;background:none;padding:10px 0 9px;color:#8c93a6;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav button.on{color:var(--navy);font-weight:700}.nav button.on svg{stroke:var(--gold)}
+svg.i{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fab{position:fixed;right:18px;bottom:calc(84px + var(--sb));width:56px;height:56px;border-radius:50%;border:0;background:var(--gold);color:#fff;font-size:30px;box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:9}
+.notice{background:#fff;border-left:4px solid var(--gold);border-radius:12px;padding:12px;margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:14px}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:600}
+.btn.alt{background:#fff;color:var(--navy);border:1px solid var(--line)}
+#detail{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;transform:translateX(100%);transition:transform .25s;visibility:hidden}
+#detail.show{transform:none;visibility:visible}
+.dtop{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px}
+.ib,.tb{border:0;border-radius:20px;background:rgba(255,255,255,.92);color:var(--navy);height:40px;padding:0 16px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.ib{width:40px;padding:0;display:grid;place-items:center}
+.tb.dl{color:#b3261e;margin-left:8px}
+.hero{position:relative;height:340px;background:linear-gradient(135deg,var(--navy),var(--navy2));overflow:hidden;border-radius:0 0 28px 28px}
+.mono{position:absolute;inset:0;display:grid;place-items:center;font:700 90px Georgia,serif;color:rgba(255,255,255,.18)}
+.himg{position:absolute;inset:0;background:center/cover}
+.hg{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(10,16,34,.85))}
+.hn{position:absolute;left:20px;right:20px;bottom:20px;color:#fff}
+.hn h2{margin:0;font:700 25px/1.2 Georgia,serif}
+.hn span{display:inline-block;margin-top:10px;background:var(--gold);color:#fff;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:600}
+.dbody{max-width:680px;margin:auto;padding:16px 14px 40px}
+.sec{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(20,33,61,.08)}
+.lb{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.sec h3{margin:4px 0 8px;font:700 20px Georgia,serif;color:var(--navy)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.pills span{background:#eef1f8;border-radius:20px;padding:4px 12px;font-size:13px;color:#3b4766}
+.pills .rd{background:#fde8e8;color:#b3261e;font-weight:600}
+.ln{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.ln span{flex:1;font-weight:600;letter-spacing:.3px}
+.bt{border-radius:10px;padding:8px 14px;background:var(--navy);color:#fff;text-decoration:none;font-size:13px;font-weight:600}
+.bt.wa{background:#1fa855}
+.ml{display:block;color:#1b5fb4;text-decoration:none;padding:8px 0 0;border-top:1px solid var(--line);word-break:break-all}
+.wk{padding:10px 0;border-top:1px solid var(--line)}.wk:first-of-type{border-top:0}
+.wk small{color:var(--mut);display:block}.wk b{font-size:16px;color:var(--navy)}
+.wk p{margin:3px 0 0;color:#3b4766;font-size:14px}.wk a{color:#1b5fb4;font-size:14px}
+.sec>p{margin:6px 0;color:#3b4766}
+#login{max-width:360px;margin:0 auto;padding:22vh 24px 0;text-align:center}
+#login h1{font:700 32px Georgia,serif;margin:0;color:var(--navy)}#login h1 b{color:var(--gold)}
+#login input{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;margin:18px 0 12px}
+#login .btn{width:100%}#err{color:#b3261e;min-height:24px;margin-top:10px}
+dialog{border:0;padding:0;width:100%;max-width:600px;height:100dvh;max-height:100dvh;background:var(--bg);margin:auto}
+dialog::backdrop{background:rgba(10,15,30,.6)}
+@media(min-width:640px){dialog{height:auto;max-height:92vh;border-radius:18px}}
+.eh{position:sticky;top:0;background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 16px 14px;font:700 18px Georgia,serif;z-index:2}
+.eb{padding:14px}
+.eb label{display:block;font-size:12px;color:var(--mut);margin-top:10px}
+.eb input,.eb select{display:block;width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:3px;font-size:16px}
+.eb h4{margin:18px 0 0;color:var(--gold);font-size:12px;letter-spacing:1.2px;text-transform:uppercase}
+.pu{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:12px}
+#pv{width:96px;height:72px;border-radius:10px;background:#e6eaf4 center/cover;flex:none}
+.ef{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 14px calc(12px + var(--sb));display:flex;gap:10px}
+.ef .btn{flex:1}
+#toast{position:fixed;left:50%;bottom:calc(92px + var(--sb));transform:translateX(-50%);background:#1b2236;color:#fff;padding:10px 18px;border-radius:24px;z-index:50;font-size:14px;max-width:88vw;text-align:center}
+@media(min-width:760px){#list{display:grid;grid-template-columns:1fr 1fr;gap:10px}#list .card{margin:0}}
+</style>
+</head>
+<body>
+<div id="login">
+  <h1>MPC <b>GOLD</b></h1>
+  <p style="color:var(--mut)">Member directory. Enter the code shared by the club.</p>
+  <input id="code" type="password" placeholder="Member code" autocomplete="off">
+  <button class="btn" onclick="login()">Continue</button>
+  <div id="err"></div>
+</div>
+
+<div id="app" class="hide">
+  <section id="p-dir">
+    <div class="top"><h1>MPC <b>GOLD</b></h1><p>Member Directory</p>
+      <div class="bar"><input id="q" placeholder="Search name, business, area…" oninput="render()"><select id="bg" onchange="render()"><option value="">Blood</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+    </div>
+    <main>
+      <div id="notice" class="notice hide"><span>Get alerts for birthdays and anniversaries.</span><button class="btn" onclick="alerts()">Turn on</button></div>
+      <div id="count" class="cnt"></div><div id="list"></div>
+    </main>
+  </section>
+  <section id="p-bd" class="hide"><div class="top"><h1>Birthdays</h1><p>Celebrate with your MPC family</p></div><main id="bd"></main></section>
+  <section id="p-an" class="hide"><div class="top"><h1>Anniversaries</h1><p>Wedding milestones of our couples</p></div><main id="an"></main></section>
+  <button id="fab" class="fab hide" onclick="edit(0)">+</button>
+  <nav class="nav">
+    <button id="n-dir" class="on" onclick="tab('dir')"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>Directory</button>
+    <button id="n-bd" onclick="tab('bd')"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9M12 8c-3 0-5-1-5-3s3-2 5 3c2-5 5-5 5-3s-2 3-5 3"/></svg>Birthdays</button>
+    <button id="n-an" onclick="tab('an')"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>Anniversaries</button>
+  </nav>
+</div>
+<div id="detail"></div>
+<dialog id="dlg"></dialog>
+<div id="toast" class="hide"></div>
+
+<script>
+const API='PASTE_WEB_APP_URL',OS_ID='PASTE_ONESIGNAL_APP_ID',PH='Upload Recent Couple Photo';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const M='Male Member ',W='Female Member ';
+const nm=s=>/^(na|non|none|no|not|n\/a|-)$/i.test((s||'').trim())?'':(s||'').trim();
+const n1=m=>nm(m[M+'Full Name']),n2=m=>nm(m[W+'Full Name']);
+const ini=m=>[n1(m),n2(m)].filter(Boolean).map(s=>s[0]).join('').toUpperCase()||'?';
+const pid=m=>((m[PH]||'').match(/[-\w]{25,}/)||[''])[0];
+const purl=(id,w)=>`https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
+const pd=s=>{const p=(s||'').split('/').map(Number);return p.length===3&&p[0]&&p[1]?{d:p[0],m:p[1],y:p[2]}:null};
+const dstr=s=>{const p=pd(s);return p?new Date(p.y,p.m-1,p.d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):(s||'-')};
+const toIso=s=>{const p=pd(s);return p?`${p.y}-${String(p.m).padStart(2,'0')}-${String(p.d).padStart(2,'0')}`:''};
+const fromIso=s=>{const p=(s||'').split('-');return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:''};
+const biz=m=>[...new Set([M,W].map(p=>nm(m[p+'Firm / Business Name'])||nm(m[p+'Employer / Company Name'])).filter(Boolean))].join(' · ');
+let code=localStorage.getItem('mpc_code')||'',role='',all=[],cur='dir',newPhoto=null;
+const av=(m,w)=>`<div class="av">${ini(m)}${pid(m)?`<i style="background-image:url(${purl(pid(m),w)})"></i>`:''}</div>`;
+const chev='<svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hide'),2800)}
+
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+OneSignalDeferred.push(async O=>{await O.init({appId:OS_ID})});
+function alerts(){
+  const ios=/iPhone|iPad/.test(navigator.userAgent),sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  if(ios&&!sa){toast('iPhone: tap Share, then Add to Home Screen, and open the app from there.');return}
+  OneSignalDeferred.push(async O=>{await O.Notifications.requestPermission();if(O.Notifications.permission){$('#notice').classList.add('hide');toast('Alerts are on')}else toast('Notifications are blocked in phone settings')});
+}
+
+async function login(){code=$('#code').value.trim();$('#err').textContent='Loading…';await load()}
+async function load(){
+  if(!code)return;
+  try{
+    const r=await(await fetch(API+'?code='+encodeURIComponent(code))).json();
+    if(r.error){localStorage.removeItem('mpc_code');localStorage.removeItem('mpc_cache');$('#app').classList.add('hide');$('#login').classList.remove('hide');$('#err').textContent='Wrong code. Please try again.';return}
+    localStorage.setItem('mpc_code',code);try{localStorage.setItem('mpc_cache',JSON.stringify(r))}catch(e){}
+    setData(r);
+  }catch(e){if(all.length)toast('Offline. Showing saved data.');else $('#err').textContent='Could not load. Check your internet.'}
+}
+function setData(r){
+  role=r.role;all=r.members.sort((a,b)=>(n1(a)||n2(a)).localeCompare(n1(b)||n2(b)));
+  $('#login').classList.add('hide');$('#app').classList.remove('hide');
+  if(!('Notification' in window)||Notification.permission!=='granted')$('#notice').classList.remove('hide');
+  render();events();route();fab();
+}
+const fab=()=>$('#fab').classList.toggle('hide',role!=='admin'||cur!=='dir');
+function tab(t){cur=t;['dir','bd','an'].forEach(k=>{$('#p-'+k).classList.toggle('hide',k!==t);$('#n-'+k).classList.toggle('on',k===t)});fab();scrollTo(0,0);closeD()}
+
+function render(){
+  const q=$('#q').value.toLowerCase().trim(),b=$('#bg').value;
+  const r=all.filter(m=>(!q||Object.values(m).join(' ').toLowerCase().includes(q))&&(!b||m[M+'Blood Group']===b||m[W+'Blood Group']===b));
+  $('#count').textContent=r.length+(r.length===all.length?' couples':' of '+all.length+' couples');
+  $('#list').innerHTML=r.map(m=>`<div class="card" onclick="openM(${m.row})">${av(m,200)}<div class="ci"><span class="n1">${esc(n1(m))}</span><span class="n2">${esc(n2(m))}</span><small>${esc(biz(m))}</small></div>${chev}</div>`).join('')||'<p class="empty">No members match your search.</p>';
+}
+
+function events(){
+  const t=new Date();t.setHours(0,0,0,0);const B=[],A=[];
+  const add=(L,m,names,s)=>{const p=pd(s);names=names.filter(Boolean);if(!names.length||!p)return;let x=new Date(t.getFullYear(),p.m-1,p.d);if(x<t)x.setFullYear(x.getFullYear()+1);L.push({row:m.row,names,x,days:Math.round((x-t)/864e5),yr:p.y>1900&&p.y<=t.getFullYear()?x.getFullYear()-p.y:0})};
+  all.forEach(m=>{add(B,m,[n1(m)],m[M+'Date of Birth']);add(B,m,[n2(m)],m[W+'Date of Birth']);add(A,m,[n1(m),n2(m)],m['Marriage Anniversary'])});
+  const when=e=>e.days===0?'Today':e.days===1?'Tomorrow':'in '+e.days+' days';
+  const item=(e,b)=>`<div class="ev ${e.days===0?'tod':''}" onclick="openM(${e.row})"><div class="db"><b>${e.x.getDate()}</b>${e.x.toLocaleDateString('en-IN',{month:'short'})}</div><div class="ci">${e.names.map((n,i)=>`<span class="${i?'n2':'n1'}">${esc(n)}</span>`).join('')}<small>${b?(e.yr?'Turns '+e.yr:'Birthday'):(e.yr?e.yr+' years together':'Anniversary')}</small></div><span class="wh">${when(e)}</span></div>`;
+  const page=(L,b)=>{L.sort((a,c)=>a.days-c.days);const td=L.filter(e=>e.days===0),nx=L.filter(e=>e.days>0&&e.days<=30);return '<h2 class="sh">Today</h2>'+(td.map(e=>item(e,b)).join('')||'<p class="empty">Nothing today.</p>')+'<h2 class="sh">Next 30 days</h2>'+(nx.map(e=>item(e,b)).join('')||'<p class="empty">Nothing in the next 30 days.</p>')};
+  $('#bd').innerHTML=page(B,true);$('#an').innerHTML=page(A,false);
+}
+
+function openM(r){history.pushState({d:1},'','#m'+r);route()}
+function back(){history.state&&history.state.d?history.back():(history.replaceState(null,'',location.pathname),route())}
+function closeD(){$('#detail').classList.remove('show');document.body.style.overflow=''}
+function route(){const x=location.hash.match(/^#m(\d+)$/);if(x&&all.length)showD(+x[1]);else closeD()}
+addEventListener('popstate',route);
+
+function person(m,p,l){
+  const n=nm(m[p+'Full Name']);if(!n)return'';
+  const ph=[...new Set([m[p+'Mobile Number'],m[p+'Alternate Mobile Number']].map(x=>(x||'').replace(/\D/g,'').slice(-10)).filter(x=>x.length===10))];
+  const bl=m[p+'Blood Group'],em=(m[p+'Email ID']||'').trim();
+  return`<div class="sec"><div class="lb">${l}</div><h3>${esc(n)}</h3><div class="pills"><span>Born ${esc(dstr(m[p+'Date of Birth']))}</span>${bl&&bl!=='Prefer not to say'?`<span class="rd">Blood ${esc(bl)}</span>`:''}</div>`+
+    ph.map(x=>`<div class="ln"><span>${x.slice(0,5)} ${x.slice(5)}</span><a class="bt" href="tel:+91${x}">Call</a><a class="bt wa" href="https://wa.me/91${x}">WhatsApp</a></div>`).join('')+
+    (em?`<a class="ml" href="mailto:${esc(em)}">${esc(em)}</a>`:'')+`</div>`;
+}
+function workSec(m){
+  const o=[[M,n1(m)],[W,n2(m)]].map(([p,n])=>{
+    const f=nm(m[p+'Firm / Business Name']),j=nm(m[p+'Job Title / Designation']);if(!n||(!f&&!j))return'';
+    const e=nm(m[p+'Employer / Company Name']),pr=nm(m[p+'Products / Services']),ad=nm(m[p+'Business Address'])||nm(m[p+'Office Address']),wb=nm(m[p+'Business Website'])||nm(m[p+'Work Website']);
+    return`<div class="wk"><small>${esc(n)}</small><b>${esc(f||j+(e?', '+e:''))}</b>${pr?`<p>${esc(pr)}</p>`:''}${ad?`<p>${esc(ad)}</p>`:''}${/^(https?:\/\/|www\.)/i.test(wb)?`<a href="${esc(/^http/i.test(wb)?wb:'https://'+wb)}" target="_blank" rel="noopener">Visit website</a>`:''}</div>`}).join('');
+  return o?`<div class="sec"><div class="lb">Business &amp; Work</div>${o}</div>`:'';
+}
+function showD(row){
+  const m=all.find(x=>x.row===row);if(!m){closeD();return}
+  const id=pid(m),an=pd(m['Marriage Anniversary']),yrs=an&&an.y>1900?new Date().getFullYear()-an.y:0,ad=nm(m['Complete Residence Address']);
+  $('#detail').innerHTML=`<div class="dtop"><button class="ib" onclick="back()"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>${role==='admin'?`<span><button class="tb" onclick="edit(${row})">Edit</button><button class="tb dl" onclick="del(${row})">Delete</button></span>`:''}</div>`+
+    `<div class="hero"><div class="mono">${esc(ini(m))}</div>${id?`<div class="himg" style="background-image:url(${purl(id,1000)})"></div>`:''}<div class="hg"></div><div class="hn"><h2>${esc(n1(m))}</h2><h2>${esc(n2(m))}</h2>${yrs>0?`<span>${yrs} years together</span>`:''}</div></div>`+
+    `<div class="dbody">${person(m,M,'Husband')}${person(m,W,'Wife')}${workSec(m)}<div class="sec"><div class="lb">Family</div><p><b>Anniversary:</b> ${esc(dstr(m['Marriage Anniversary']))}</p>${ad?`<p><b>Home:</b> ${esc(ad)}</p><a class="bt" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ad)}" target="_blank" rel="noopener">Open in Maps</a>`:''}</div></div>`;
+  $('#detail').classList.add('show');$('#detail').scrollTop=0;document.body.style.overflow='hidden';
+}
+
+const SEL={'Blood Group':['','A+','A-','B+','B-','AB+','AB-','O+','O-','Prefer not to say'],'Occupation Type':['','Business','Job','House Wife']};
+const parts=[['Full Name','Full name'],['Date of Birth','Date of birth','date'],['Mobile Number','Mobile','tel'],['Alternate Mobile Number','Alternate mobile','tel'],['Blood Group','Blood group'],['Email ID','Email','email'],['Occupation Type','Occupation'],['Firm / Business Name','Business name'],['Products / Services','Products / services'],['Business Address','Business address'],['Job Title / Designation','Job title'],['Employer / Company Name','Employer']];
+function inp(k,l,t,v,s){v=v||'';const o=SEL[s];if(o)return`<label>${l}<select name="${esc(k)}">${(o.includes(v)?o:[...o,v]).map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
+  return`<label>${l}<input name="${esc(k)}" type="${t||'text'}" value="${esc(t==='date'?toIso(v):v)}"></label>`}
+function edit(row){
+  const m=all.find(x=>x.row===row)||{},id=pid(m);newPhoto=null;
+  const grp=(p,t)=>`<h4>${t}</h4>`+parts.map(([k,l,ty])=>inp(p+k,l,ty,m[p+k],k)).join('');
+  $('#dlg').innerHTML=`<div class="eh">${row?'Edit couple':'Add new couple'}</div><div class="eb" id="f"><h4 style="margin-top:4px">Couple photo</h4><div class="pu"><div id="pv" style="${id?`background-image:url(${purl(id,300)})`:''}"></div><div><input id="pf" type="file" accept="image/*" onchange="pick(this)" style="font-size:14px"><small style="color:var(--mut)">Photo is resized automatically.</small></div></div>`+
+    grp(M,'Husband')+grp(W,'Wife')+`<h4>Family</h4>`+inp('Marriage Anniversary','Anniversary date','date',m['Marriage Anniversary'])+inp('Complete Residence Address','Home address','text',m['Complete Residence Address'])+
+    `</div><div class="ef"><button class="btn alt" onclick="$('#dlg').close()">Cancel</button><button class="btn" id="sv" onclick="save(${row})">Save</button></div>`;
+  $('#dlg').showModal();
+}
+async function pick(el){
+  const f=el.files[0];if(!f)return;
+  newPhoto=await new Promise(res=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};im.src=URL.createObjectURL(f)});
+  $('#pv').style.backgroundImage=`url(${newPhoto})`;
+}
+async function post(b){try{const r=await(await fetch(API,{method:'POST',body:JSON.stringify({code,...b})})).json();if(r.error)toast(r.error);return r}catch(e){toast('Network error. Try again.');return{error:1}}}
+async function save(row){
+  const data={};document.querySelectorAll('#f [name]').forEach(i=>data[i.name]=i.type==='date'?fromIso(i.value):i.value.trim());
+  if(!(data[M+'Full Name']||data[W+'Full Name'])){toast('Enter at least one name');return}
+  $('#sv').disabled=true;$('#sv').textContent='Saving…';
+  const r=await post({action:row?'edit':'add',row,data,photo:newPhoto?newPhoto.split(',')[1]:null});
+  $('#sv').disabled=false;$('#sv').textContent='Save';
+  if(!r.error){$('#dlg').close();toast('Saved');await load()}
+}
+async function del(row){
+  if(!confirm('Delete this couple from the directory? This cannot be undone.'))return;
+  const r=await post({action:'delete',row});if(!r.error){closeD();history.replaceState(null,'',location.pathname);toast('Deleted');await load()}
+}
+if(code){const c=localStorage.getItem('mpc_cache');if(c){try{setData(JSON.parse(c))}catch(e){}}load()}
+</script>
+</body>
+</html>
